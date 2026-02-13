@@ -39,6 +39,8 @@ func HandleWebhook(c *gin.Context) {
 		handleSubscriptionUpdated(event)
 	case "customer.subscription.deleted":
 		handleSubscriptionDeleted(event)
+	case "checkout.session.completed":
+		handleCheckoutSessionCompleted(event)
 	case "invoice.payment_succeeded":
 		handlePaymentSucceeded(event)
 	default:
@@ -150,4 +152,45 @@ func handlePaymentSucceeded(event stripe.Event) {
 
 	log.Printf("Payment succeeded: customer=%s, amount=%d, invoice=%s",
 		invoice.Customer.ID, invoice.AmountPaid, invoice.ID)
+}
+
+func handleCheckoutSessionCompleted(event stripe.Event) {
+	var session stripe.CheckoutSession
+	if err := json.Unmarshal(event.Data.Raw, &session); err != nil {
+		log.Printf("Error parsing checkout session: %v", err)
+		return
+	}
+
+	if session.Customer == nil || session.Subscription == nil {
+		log.Printf("Checkout session missing customer or subscription data")
+		return
+	}
+
+	// Get email from customer_details (most reliable), fallback to customer_email
+	email := ""
+	if session.CustomerDetails != nil && session.CustomerDetails.Email != "" {
+		email = session.CustomerDetails.Email
+	} else if session.CustomerEmail != "" {
+		email = session.CustomerEmail
+	}
+
+	priceID := ""
+	if session.Subscription.Items != nil && len(session.Subscription.Items.Data) > 0 {
+		priceID = session.Subscription.Items.Data[0].Price.ID
+	}
+
+	err := models.UpsertCustomer(
+		session.Customer.ID,
+		email,
+		session.Subscription.ID,
+		priceID,
+		string(session.Subscription.Status),
+	)
+	if err != nil {
+		log.Printf("Error saving customer from checkout: %v", err)
+		return
+	}
+
+	log.Printf("Checkout completed: customer=%s, subscription=%s, email=%s",
+		session.Customer.ID, session.Subscription.ID, email)
 }

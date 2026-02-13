@@ -7,7 +7,15 @@
       "Bash(git --version)",
       "Bash(git init:*)",
       "Bash(git add:*)",
-      "Bash(git commit:*)"
+      "Bash(git commit:*)",
+      "Bash(git branch:*)",
+      "Bash(git remote add:*)",
+      "Bash(git push:*)",
+      "Bash(npm install:*)",
+      "Bash(cmd /c \"cd C:\\\\Users\\\\nonst\\\\projects\\\\stripe-go\\\\frontend && npm install\")",
+      "Bash(cmd /c \"cd /d C:\\\\Users\\\\nonst\\\\projects\\\\stripe-go\\\\frontend && npm install\")",
+      "Bash(powershell -Command \"Set-Location ''C:\\\\Users\\\\nonst\\\\projects\\\\stripe-go\\\\frontend''; npm install\")",
+      "Bash(powershell -Command:*)"
     ]
   }
 }

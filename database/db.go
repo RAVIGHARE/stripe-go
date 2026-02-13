@@ -40,4 +40,9 @@ func createTable() {
 	if _, err := DB.Exec(query); err != nil {
 		log.Fatal("Failed to create customers table:", err)
 	}
+
+	indexQuery := `CREATE UNIQUE INDEX IF NOT EXISTS idx_customers_email ON customers(email) WHERE email != '';`
+	if _, err := DB.Exec(indexQuery); err != nil {
+		log.Fatal("Failed to create email index:", err)
+	}
 }
