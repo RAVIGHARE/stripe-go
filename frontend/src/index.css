@@ -325,6 +325,68 @@ h1 {
   background: #c53030;
 }
 
+.success-icon {
+  font-size: 4rem;
+  color: #38a169;
+  margin-bottom: 16px;
+}
+
+.session-details {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px 32px;
+  margin: 24px auto;
+  max-width: 400px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  text-align: left;
+}
+
+.session-plan {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.session-price {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #635bff;
+  margin-bottom: 8px;
+}
+
+.session-interval {
+  font-size: 1rem;
+  font-weight: 400;
+  color: #888;
+}
+
+.session-email {
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+.session-status {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.dashboard-link {
+  display: inline-block;
+  margin-top: 24px;
+  background: #635bff;
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.dashboard-link:hover {
+  background: #5046e4;
+  text-decoration: none;
+}
+
 .success-msg {
   background: #c6f6d5;
   color: #22543d;

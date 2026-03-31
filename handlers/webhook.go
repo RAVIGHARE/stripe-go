@@ -1,6 +1,7 @@
 package handlers
 
 import (
+	"context"
 	"encoding/json"
 	"io"
 	"log"
@@ -174,23 +175,31 @@ func handleCheckoutSessionCompleted(event stripe.Event) {
 		email = session.CustomerEmail
 	}
 
-	priceID := ""
-	if session.Subscription.Items != nil && len(session.Subscription.Items.Data) > 0 {
-		priceID = session.Subscription.Items.Data[0].Price.ID
+	// Webhook payloads do NOT expand nested objects — session.Subscription is just an ID.
+	// Fetch the full subscription from the API to get the price ID.
+	ctx := context.Background()
+	sub, err := StripeClient.V1Subscriptions.Retrieve(ctx, session.Subscription.ID, nil)
+	if err != nil {
+		log.Printf("Error retrieving subscription %s: %v", session.Subscription.ID, err)
+		return
 	}
 
-	err := models.UpsertCustomer(
+	priceID := ""
+	if len(sub.Items.Data) > 0 {
+		priceID = sub.Items.Data[0].Price.ID
+	}
+
+	if err := models.UpsertCustomer(
 		session.Customer.ID,
 		email,
-		session.Subscription.ID,
+		sub.ID,
 		priceID,
-		string(session.Subscription.Status),
-	)
-	if err != nil {
+		string(sub.Status),
+	); err != nil {
 		log.Printf("Error saving customer from checkout: %v", err)
 		return
 	}
 
-	log.Printf("Checkout completed: customer=%s, subscription=%s, email=%s",
-		session.Customer.ID, session.Subscription.ID, email)
+	log.Printf("Checkout completed: customer=%s, subscription=%s, price=%s, email=%s",
+		session.Customer.ID, sub.ID, priceID, email)
 }

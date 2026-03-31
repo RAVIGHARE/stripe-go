@@ -50,6 +50,7 @@ func main() {
 		api.PUT("/subscribe", handlers.UpdateSubscription)
 		api.GET("/customer", handlers.GetCustomerInfo)
 		api.POST("/create-checkout-session", handlers.CreateCheckoutSession)
+		api.GET("/checkout-session", handlers.GetCheckoutSession)
 		api.POST("/upgrade-subscription", handlers.UpgradeSubscription)
 		api.POST("/downgrade-subscription", handlers.DowngradeSubscription)
 		api.POST("/webhook", handlers.HandleWebhook)

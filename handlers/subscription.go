@@ -198,7 +198,7 @@ func CreateCheckoutSession(c *gin.Context) {
 				Quantity: stripe.Int64(1),
 			},
 		},
-		SuccessURL: stripe.String("http://localhost:5173/success"),
+		SuccessURL: stripe.String("http://localhost:5173/success?session_id={CHECKOUT_SESSION_ID}"),
 		CancelURL:  stripe.String("http://localhost:5173/cancel"),
 	}
 
@@ -212,6 +212,59 @@ func CreateCheckoutSession(c *gin.Context) {
 		"checkout_url": session.URL,
 		"session_id":   session.ID,
 	})
+}
+
+func GetCheckoutSession(c *gin.Context) {
+	sessionID := c.Query("session_id")
+	if sessionID == "" {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "session_id is required"})
+		return
+	}
+
+	ctx := context.Background()
+
+	// Max expand depth is 4: subscription.items.data.price = 4 levels
+	params := &stripe.CheckoutSessionRetrieveParams{}
+	params.AddExpand("subscription")
+	params.AddExpand("subscription.items.data.price")
+
+	session, err := StripeClient.V1CheckoutSessions.Retrieve(ctx, sessionID, params)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to retrieve session: " + err.Error()})
+		return
+	}
+
+	response := gin.H{
+		"status":         session.Status,
+		"customer_email": session.CustomerEmail,
+	}
+
+	if session.Subscription != nil {
+		sub := session.Subscription
+		response["subscription_id"] = sub.ID
+		response["subscription_status"] = sub.Status
+
+		if len(sub.Items.Data) > 0 {
+			item := sub.Items.Data[0]
+			if item.Price != nil {
+				response["unit_amount"] = item.Price.UnitAmount
+				response["currency"] = item.Price.Currency
+				if item.Price.Recurring != nil {
+					response["interval"] = item.Price.Recurring.Interval
+				}
+
+				// Retrieve price with product separately to stay within 4-level expand limit
+				priceParams := &stripe.PriceRetrieveParams{}
+				priceParams.AddExpand("product")
+				price, err := StripeClient.V1Prices.Retrieve(ctx, item.Price.ID, priceParams)
+				if err == nil && price.Product != nil {
+					response["product_name"] = price.Product.Name
+				}
+			}
+		}
+	}
+
+	c.JSON(http.StatusOK, response)
 }
 
 func GetConfig(c *gin.Context) {

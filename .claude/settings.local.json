@@ -15,7 +15,15 @@
       "Bash(cmd /c \"cd C:\\\\Users\\\\nonst\\\\projects\\\\stripe-go\\\\frontend && npm install\")",
       "Bash(cmd /c \"cd /d C:\\\\Users\\\\nonst\\\\projects\\\\stripe-go\\\\frontend && npm install\")",
       "Bash(powershell -Command \"Set-Location ''C:\\\\Users\\\\nonst\\\\projects\\\\stripe-go\\\\frontend''; npm install\")",
-      "Bash(powershell -Command:*)"
+      "Bash(powershell -Command:*)",
+      "Bash(pg_isready)",
+      "Bash(psql --version)",
+      "Bash(psql -U postgres -c \"\\\\du\")",
+      "Bash(psql -c \"\\\\du\")",
+      "Bash(psql:*)",
+      "Bash(echo \"exit:$?\")",
+      "Bash(PGPASSWORD=postgres psql -h 127.0.0.1 -U postgres -c \"CREATE DATABASE stripe_db;\" 2>&1)",
+      "WebFetch(domain:localhost)"
     ]
   }
 }
