@@ -167,7 +167,6 @@ func handleCheckoutSessionCompleted(event stripe.Event) {
 		return
 	}
 
-	// Get email from customer_details (most reliable), fallback to customer_email
 	email := ""
 	if session.CustomerDetails != nil && session.CustomerDetails.Email != "" {
 		email = session.CustomerDetails.Email
@@ -175,8 +174,6 @@ func handleCheckoutSessionCompleted(event stripe.Event) {
 		email = session.CustomerEmail
 	}
 
-	// Webhook payloads do NOT expand nested objects — session.Subscription is just an ID.
-	// Fetch the full subscription from the API to get the price ID.
 	ctx := context.Background()
 	sub, err := StripeClient.V1Subscriptions.Retrieve(ctx, session.Subscription.ID, nil)
 	if err != nil {

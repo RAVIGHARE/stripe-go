@@ -23,7 +23,8 @@
       "Bash(psql:*)",
       "Bash(echo \"exit:$?\")",
       "Bash(PGPASSWORD=postgres psql -h 127.0.0.1 -U postgres -c \"CREATE DATABASE stripe_db;\" 2>&1)",
-      "WebFetch(domain:localhost)"
+      "WebFetch(domain:localhost)",
+      "WebFetch(domain:docs.stripe.com)"
     ]
   }
 }

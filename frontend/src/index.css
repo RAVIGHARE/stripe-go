@@ -325,6 +325,153 @@ h1 {
   background: #c53030;
 }
 
+.trial-selector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.trial-selector label {
+  font-size: 0.9rem;
+  color: #555;
+  font-weight: 500;
+}
+
+.trial-selector select {
+  padding: 8px 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.trial-selector select:focus {
+  border-color: #635bff;
+}
+
+.trial-banner {
+  text-align: center;
+  background: #ebf8ff;
+  color: #2b6cb0;
+  border: 1px solid #bee3f8;
+  border-radius: 8px;
+  padding: 10px 16px;
+  margin-bottom: 24px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.trial-badge {
+  display: inline-block;
+  background: #38a169;
+  color: #fff;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 10px;
+}
+
+.trial-note {
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: #2b6cb0;
+  background: #ebf8ff;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.card-btn {
+  background: #1a1a2e;
+  margin-top: 10px;
+}
+
+.card-btn:hover {
+  background: #16213e;
+}
+
+.subscribe-plan-summary {
+  text-align: center;
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  margin: 0 auto 32px;
+  max-width: 400px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card-form-wrapper {
+  max-width: 480px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.card-form .form-group {
+  margin-bottom: 20px;
+}
+
+.card-form label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #555;
+  margin-bottom: 8px;
+}
+
+.card-form input[type="email"] {
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.card-form input[type="email"]:focus {
+  border-color: #635bff;
+}
+
+.card-element-wrapper {
+  padding: 14px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  transition: border-color 0.2s;
+}
+
+.card-element-wrapper:focus-within {
+  border-color: #635bff;
+}
+
+.card-form .subscribe-btn {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.back-link {
+  text-align: center;
+  margin-top: 24px;
+}
+
+.back-link a {
+  color: #635bff;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.back-link a:hover {
+  text-decoration: underline;
+}
+
 .success-icon {
   font-size: 4rem;
   color: #38a169;

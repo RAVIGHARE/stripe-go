@@ -15,6 +15,7 @@ type SubscribeRequest struct {
 	Email           string `json:"email" binding:"required"`
 	PaymentMethodID string `json:"payment_method_id"`
 	PriceID         string `json:"price_id" binding:"required"`
+	TrialDays       int64  `json:"trial_days"`
 }
 
 type UpdateSubscriptionRequest struct {
@@ -34,7 +35,6 @@ func CreateSubscription(c *gin.Context) {
 
 	ctx := context.Background()
 
-	// 1. Create Stripe Customer
 	customerParams := &stripe.CustomerCreateParams{
 		Email: stripe.String(req.Email),
 	}
@@ -52,7 +52,6 @@ func CreateSubscription(c *gin.Context) {
 		return
 	}
 
-	// 2. Create Subscription
 	subParams := &stripe.SubscriptionCreateParams{
 		Customer: stripe.String(customer.ID),
 		Items: []*stripe.SubscriptionCreateItemParams{
@@ -60,6 +59,10 @@ func CreateSubscription(c *gin.Context) {
 				Price: stripe.String(req.PriceID),
 			},
 		},
+	}
+
+	if req.TrialDays > 0 {
+		subParams.TrialPeriodDays = stripe.Int64(req.TrialDays)
 	}
 
 	if req.PaymentMethodID != "" {
@@ -176,8 +179,9 @@ func GetPlans(c *gin.Context) {
 }
 
 type CheckoutRequest struct {
-	Email   string `json:"email" binding:"required"`
-	PriceID string `json:"price_id" binding:"required"`
+	Email     string `json:"email" binding:"required"`
+	PriceID   string `json:"price_id" binding:"required"`
+	TrialDays int64  `json:"trial_days"`
 }
 
 func CreateCheckoutSession(c *gin.Context) {
@@ -200,6 +204,12 @@ func CreateCheckoutSession(c *gin.Context) {
 		},
 		SuccessURL: stripe.String("http://localhost:5173/success?session_id={CHECKOUT_SESSION_ID}"),
 		CancelURL:  stripe.String("http://localhost:5173/cancel"),
+	}
+
+	if req.TrialDays > 0 {
+		params.SubscriptionData = &stripe.CheckoutSessionCreateSubscriptionDataParams{
+			TrialPeriodDays: stripe.Int64(req.TrialDays),
+		}
 	}
 
 	session, err := StripeClient.V1CheckoutSessions.Create(ctx, params)
