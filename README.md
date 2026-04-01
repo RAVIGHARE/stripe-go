@@ -87,19 +87,19 @@ cd ..
 
 Run each of the following in a separate terminal:
 
-**Terminal 1 — Backend**
+**Terminal 1  Backend**
 ```bash
 go run .
 ```
 Server starts at `http://localhost:8080`
 
-**Terminal 2 — Stripe CLI (webhook forwarding)**
+**Terminal 2  Stripe CLI (webhook forwarding)**
 ```bash
 stripe listen --forward-to http://localhost:8080/api/webhook
 ```
 Copy the `whsec_...` secret printed and set it as `STRIPE_WEBHOOK_SECRET` in your `.env`, then restart the backend.
 
-**Terminal 3 — Frontend**
+**Terminal 3  Frontend**
 ```bash
 cd frontend
 npm run dev
